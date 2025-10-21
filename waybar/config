@@ -1,0 +1,66 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 20,
+    "spacing": 0,
+    
+    "modules-left": ["river/tags", "custom/layout"],
+    "modules-center": ["river/window"],
+    "modules-right": ["network", "memory", "battery", "tray", "clock"],
+
+    "river/tags": {
+        "num-tags": 9,
+        "tag-labels": ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
+        "disable-click": false
+    },
+
+    "custom/layout": {
+        "exec": "~/.config/waybar/scripts/river-layout.sh",
+        "return-type": "json",
+        "restart-interval": 1,
+        "tooltip": false
+    },
+
+    "river/window": {
+        "format": "{}",
+        "max-length": 50,
+        "tooltip": false
+    },
+
+    "memory": {
+        "interval": 5,
+        "format": "|  Memory:   {}%",
+        "tooltip": false
+    },
+
+    "network": {
+        "interval": 1,
+        "format-wifi": "| Network: 󰤨  {bandwidthDownBits}  {bandwidthUpBits}",
+        "format-ethernet": "| Network: 󰈀  {bandwidthDownBits}  {bandwidthUpBits}",
+        "format-disconnected": "| Network: 󰤭  Disconnected",
+        "tooltip-format": "{essid} ({signalStrength}%)",
+        "tooltip": true
+    },
+
+    "battery": {
+        "interval": 60,
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "| Battery:   {capacity}%",
+        "format-charging": "| Battery:  {capacity}%",
+        "tooltip": false
+    },
+
+    "tray": {
+        "icon-size": 14,
+        "spacing": 5
+    },
+
+    "clock": {
+        "interval": 1,
+        "format": "|  {:%a %b %d %H:%M}",
+        "tooltip": false
+    }
+}

@@ -1,0 +1,53 @@
+[main]
+#term=xterm-256color
+font=ZedMono Nerd Font:size=7
+dpi-aware=yes
+pad=4x4
+
+[bell]
+urgent=no
+notify=no
+
+[scrollback]
+lines=10000
+
+[url]
+launch=xdg-open ${url}
+
+[colors]
+alpha=0.9
+foreground=c2c2c2
+background=0D0D0E
+
+# Normal colors
+regular0=0D0D0E   # black
+regular1=B16045   # red
+regular2=768972   # green
+regular3=D88C35   # yellow
+regular4=EA902E   # blue
+regular5=A1A66A   # magenta
+regular6=DE994B   # cyan
+regular7=c2c2c2   # white
+
+# Bright colors
+bright0=57576b    # bright black
+bright1=B16045    # bright red
+bright2=768972    # bright green
+bright3=D88C35    # bright yellow
+bright4=EA902E    # bright blue
+bright5=A1A66A    # bright magenta
+bright6=DE994B    # bright cyan
+bright7=c2c2c2    # bright white
+
+[key-bindings]
+scrollback-up-page=Shift+Page_Up
+scrollback-down-page=Shift+Page_Down
+scrollback-up-line=Shift+Up
+scrollback-down-line=Shift+Down
+clipboard-copy=Control+Shift+c
+clipboard-paste=Control+Shift+v
+search-start=Control+Shift+f
+font-increase=Control+plus
+font-decrease=Control+minus
+font-reset=Control+0
+spawn-terminal=Control+Shift+n

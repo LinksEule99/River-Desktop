@@ -1,0 +1,82 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "ZedMono Nerd Font";
+    font-size: 13px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: #0D0D0E; /* background */
+    color: #c2c2c2;      /* foreground */
+}
+
+/* River Tags */
+#tags button {
+    padding: 0 10px;
+    background: transparent;
+    color: #57576b; /* color8 */
+    border-bottom: 2px solid transparent;
+}
+
+#tags button.occupied {
+    color: #c2c2c2;   /* foreground */
+    border-bottom: 2px solid #EA902E; /* color4 */
+}
+
+#tags button.focused {
+    color: #0D0D0E;   /* background */
+    background: #D88C35; /* color3 */
+    border-bottom: 2px solid #D88C35;
+}
+
+#tags button:hover {
+    background: #57576b; /* color8 */
+}
+
+/* Window Title */
+#window {
+    padding: 0 15px;
+    color: #c2c2c2;  /* foreground */
+    font-weight: bold;
+}
+
+/* Clock */
+#clock {
+    padding: 0 15px;
+    color: #D88C35;  /* color3 */
+    font-weight: bold;
+}
+
+#clock:hover {
+    background: #57576b; /* color8 */
+}
+
+/* System Tray */
+#tray {
+    padding: 0 10px;
+    background: transparent;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: #B16045; /* color1 */
+}
+
+/* Wireplumber */
+#wireplumber {
+    padding: 0 15px;
+    color: #768972;    /* color2 */
+    background: #57576b; /* color8 */
+    margin: 0 5px;
+    border-radius: 3px;
+}
+
+#wireplumber.muted {
+    color: #B16045; /* color1 */
+}
+

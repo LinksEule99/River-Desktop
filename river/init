@@ -1,0 +1,88 @@
+#!/bin/sh
+
+### Keybindings ###
+mod="Alt"
+riverctl map normal $mod Return spawn foot
+riverctl map normal $mod Q close
+riverctl map normal $mod+Shift Space toggle-float
+riverctl map normal $mod F toggle-fullscreen
+riverctl map normal $mod J focus-view next
+riverctl map normal $mod K focus-view previous
+riverctl map normal $mod+Shift J swap next
+riverctl map normal $mod+Shift K swap previous
+riverctl map normal $mod Z zoom
+riverctl map normal $mod H send-layout-cmd rivertile "main-ratio -0.05"
+riverctl map normal $mod L send-layout-cmd rivertile "main-ratio +0.05"
+riverctl map normal $mod I send-layout-cmd rivertile "main-count +1"
+riverctl map normal $mod D send-layout-cmd rivertile "main-count -1"
+riverctl map normal None XF86AudioRaiseVolume spawn 'pactl set-sink-volume @DEFAULT_SINK@ +5%'
+riverctl map normal None XF86AudioLowerVolume spawn 'pactl set-sink-volume @DEFAULT_SINK@ -5%'
+riverctl map normal None XF86AudioMute spawn 'pactl set-sink-mute @DEFAULT_SINK@ toggle'
+riverctl map normal None XF86MonBrightnessUp spawn 'brightnessctl set +10%'
+riverctl map normal None XF86MonBrightnessDown spawn 'brightnessctl set 10%-'
+ricerctl mao normal $mod+Shift V spawn "sh -c 'code --enable-features=UseOzonePlatform --ozone-platform=wayland'"
+riverctl input * xkb_options altwin:swap_lalt_lwin
+
+### Tag Settings ###
+for i in $(seq 1 9)
+do
+    tags=$((1 << ($i - 1)))
+    riverctl map normal $mod $i set-focused-tags $tags
+    riverctl map normal $mod+Shift $i set-view-tags $tags
+    riverctl map normal $mod+Control $i toggle-focused-tags $tags    
+    riverctl map normal $mod+Shift+Control $i toggle-view-tags $tags
+done
+
+all_tags=$(((1 << 9) - 1))
+riverctl map normal $mod 0 set-focused-tags $all_tags
+riverctl map normal $mod+Shift 0 set-view-tags $all_tags
+riverctl map normal $mod Tab focus-previous-tags
+riverctl map normal $mod P spawn wmenu-run
+riverctl map normal $mod+Shift Q exit
+
+### Scratchpad ###
+scratch_tag=$((1 << 31))
+
+# Change this line:
+ riverctl map normal $mod+Shift D toggle-focused-tags ${scratch_tag}
+# To this:
+#riverctl map normal $mod+Shift D spawn "~/.config/river/toggle-scratchpad.sh"
+
+riverctl map normal $mod+Shift S set-view-tags ${scratch_tag}
+riverctl spawn "foot --app-id=scratchpad &"
+riverctl rule-add -app-id 'scratchpad' tags ${scratch_tag}
+riverctl rule-add -app-id 'scratchpad' dimensions 1000 650
+riverctl rule-add -app-id 'scratchpad' position 460 215
+riverctl rule-add -app-id 'scratchpad' float
+
+### Mouse bindings ###
+riverctl map-pointer normal $mod BTN_LEFT move-view
+riverctl map-pointer normal $mod BTN_RIGHT resize-view
+riverctl map-pointer normal $mod BTN_MIDDLE toggle-float
+
+### Layouts ###
+riverctl map normal $mod+ T send-layout-cmd rivertile "main-location left"
+riverctl map normal $mod+Shift T send-layout-cmd rivertile "main-location top"
+riverctl map normal $mod M send-layout-cmd rivertile "main-location monocle"
+riverctl set-repeat 50 300
+riverctl default-attach-mode bottom
+riverctl focus-follows-cursor normal
+riverctl xcursor-theme default 24
+riverctl default-layout rivertile
+rivertile -view-padding 2 -outer-padding 2 &
+
+### Start Services ###
+riverctl spawn "pipewire & pipewire-pulse & wireplumber &"
+riverctl spawn "swww-daemon"
+riverctl spawn "swww img /home/henry/Pictures/Wallpaper/Flower-Power-1.png"
+riverctl spawn "sh -c 'dbus-launch --exit-with-session waybar'"
+riverctl spawn "nm-applet"
+gsettings set org.gnome.desktop.wm.preferences button-layout ':'
+
+### Theming ###
+riverctl rule-add -app-id '*' ssd
+riverctl rule-add ssd
+riverctl background-color 0x0D0D0E
+riverctl border-color-focused 0055777b
+riverctl border-color-unfocused 0x57576b
+riverctl border-width 2

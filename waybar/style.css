@@ -1,0 +1,78 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "Zed Mono", monospace;
+    font-size: 14px;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: #222222;
+    color: #bbbbbb;
+}
+
+/* Left modules */
+#tags button {
+    padding: 0 8px;
+    background-color: transparent;
+    color: #666666;
+    border: none;
+}
+
+#tags button.occupied {
+    color: #bbbbbb;
+}
+
+#tags button.focused {
+    background-color: #005577;
+    color: #eeeeee;
+}
+
+#tags button.urgent {
+    color: #ff0000;
+}
+
+#mode {
+    padding: 0 8px;
+    background-color: transparent;
+    color: #bbbbbb;
+}
+
+/* Center module */
+#window {
+    padding: 0 10px;
+    background-color: transparent;
+    color: #eeeeee;
+}
+
+/* Right modules */
+#memory,
+#network,
+#battery,
+#tray,
+#clock {
+    padding: 0 8px;
+    background-color: transparent;
+    color: #bbbbbb;
+}
+
+#battery.charging {
+    color: #bbbbbb;
+}
+
+#battery.warning {
+    color: #ffaa00;
+}
+
+#battery.critical {
+    color: #ff0000;
+}
+
+tooltip {
+    background: #222222;
+    border: 1px solid #444444;
+}
+
+tooltip label {
+    color: #bbbbbb;
+}
